@@ -1,0 +1,37 @@
+services:
+  caddy:
+    image: ghcr.io/iliucoco/caddy-cloudflare:latest
+    restart: unless-stopped
+    ports:
+      - "8443:8443/tcp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - type: bind
+        source: ./Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+    secrets:
+      - cf_api_token
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        CF_API_TOKEN="$$(cat /run/secrets/cf_api_token)"
+        test -n "$$CF_API_TOKEN" || { echo "Cloudflare API Token is empty" >&2; exit 1; }
+        export CF_API_TOKEN
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  cf_api_token:
+    file: ./cf_api_token.txt
+
+volumes:
+  caddy_data:
+  caddy_config:

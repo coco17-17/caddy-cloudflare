@@ -1,0 +1,13 @@
+{
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://demo.example.com:8443 {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+	respond "Caddy + Cloudflare DNS" 200
+}
