@@ -21,6 +21,21 @@ image: ghcr.io/coco17-17/caddy-cloudflare:latest
 
 替换包含额外插件的镜像前，请核对现有配置所需的模块。本项目仅额外安装 Cloudflare DNS 模块。
 
+### 国内网络拉取
+
+国内网络访问 `ghcr.io` 较慢或连接失败时，可通过第三方镜像加速服务 `ghcr.1ms.run` 拉取并验证镜像。
+
+```sh
+docker pull ghcr.1ms.run/coco17-17/caddy-cloudflare:latest
+docker run --rm ghcr.1ms.run/coco17-17/caddy-cloudflare:latest caddy list-modules --versions | grep dns.providers.cloudflare
+```
+
+使用 Docker Compose 时，将 [compose.yaml](compose.yaml) 中的 `services.caddy.image` 改为以下值，其他配置保持不变。
+
+```yaml
+image: ghcr.1ms.run/coco17-17/caddy-cloudflare:latest
+```
+
 ## 首次部署
 
 仓库中的 [compose.yaml](compose.yaml) 使用 8443/TCP，适合无法开放 80 和 443 的环境。
