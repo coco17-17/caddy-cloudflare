@@ -1,22 +1,22 @@
 # Caddy Cloudflare
 
-[![Publish](https://github.com/iliucoco/caddy-cloudflare/actions/workflows/publish.yml/badge.svg)](https://github.com/iliucoco/caddy-cloudflare/actions/workflows/publish.yml)
-[镜像](https://github.com/users/iliucoco/packages/container/package/caddy-cloudflare) · [发布记录](https://github.com/iliucoco/caddy-cloudflare/releases) · [构建日志](https://github.com/iliucoco/caddy-cloudflare/actions/workflows/publish.yml)
+[![Publish](https://github.com/coco17-17/caddy-cloudflare/actions/workflows/publish.yml/badge.svg)](https://github.com/coco17-17/caddy-cloudflare/actions/workflows/publish.yml)
+[镜像](https://github.com/users/coco17-17/packages/container/package/caddy-cloudflare) · [发布记录](https://github.com/coco17-17/caddy-cloudflare/releases) · [构建日志](https://github.com/coco17-17/caddy-cloudflare/actions/workflows/publish.yml)
 
 基于 [Caddy 官方 Alpine 镜像](https://hub.docker.com/_/caddy) 构建，加入 [Cloudflare DNS 模块](https://github.com/caddy-dns/cloudflare)，用于通过 DNS-01 自动申请和续期 HTTPS 证书。支持 Linux AMD64 和 ARM64。此镜像由社区维护。
 
 ## 拉取与验证
 
 ```sh
-docker pull ghcr.io/iliucoco/caddy-cloudflare:latest
-docker run --rm ghcr.io/iliucoco/caddy-cloudflare:latest caddy version
-docker run --rm ghcr.io/iliucoco/caddy-cloudflare:latest caddy list-modules --versions | grep dns.providers.cloudflare
+docker pull ghcr.io/coco17-17/caddy-cloudflare:latest
+docker run --rm ghcr.io/coco17-17/caddy-cloudflare:latest caddy version
+docker run --rm ghcr.io/coco17-17/caddy-cloudflare:latest caddy list-modules --versions | grep dns.providers.cloudflare
 ```
 
 已有 Caddy 用户可保留现有端口、数据卷、密钥注入方式和站点配置。删除 Compose 服务中的 `build` 段，将镜像改为以下地址。
 
 ```yaml
-image: ghcr.io/iliucoco/caddy-cloudflare:latest
+image: ghcr.io/coco17-17/caddy-cloudflare:latest
 ```
 
 替换包含额外插件的镜像前，请核对现有配置所需的模块。本项目仅额外安装 Cloudflare DNS 模块。
@@ -72,3 +72,15 @@ docker run --rm caddy-cloudflare:local caddy list-modules --versions | grep dns.
 ```
 
 本地默认使用官方 Caddy 2 和 Dockerfile 中的插件版本。自动发布会单独解析并锁定两者。若自行维护副本，请更新示例和徽标中的仓库地址。工作流默认跳过 GitHub Fork，镜像名取当前仓库的全小写名称。
+
+## 许可证
+
+Copyright (c) 2026 coco17-17
+
+本项目原创的构建脚本、工作流、示例和文档采用 [MIT License](LICENSE)。Caddy 和 Cloudflare DNS 插件沿用 Apache-2.0，其他依赖各自保留原许可证。详见[第三方组件说明](THIRD_PARTY.md)。
+
+查看镜像中随附的模块版本和许可文件可运行以下命令。
+
+```sh
+docker run --rm ghcr.io/coco17-17/caddy-cloudflare:latest sh -c 'cd /usr/share/licenses/caddy-cloudflare && ls && cat modules.txt'
+```

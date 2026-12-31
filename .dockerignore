@@ -1,2 +1,5 @@
 **
 !Dockerfile
+!collect-licenses.sh
+!LICENSE
+!THIRD_PARTY.md

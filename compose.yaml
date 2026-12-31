@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: ghcr.io/iliucoco/caddy-cloudflare:latest
+    image: ghcr.io/coco17-17/caddy-cloudflare:latest
     restart: unless-stopped
     ports:
       - "8443:8443/tcp"

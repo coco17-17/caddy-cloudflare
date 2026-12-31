@@ -21,7 +21,7 @@ plan() {
     [[ $caddy == v2.* ]] || exit 1
     builder=$(resolve "docker.io/library/caddy:${caddy#v}-builder-alpine")
     runtime=$(resolve "docker.io/library/caddy:${caddy#v}-alpine")
-    key=$({ printf '%s\n' "$builder" "$runtime" "$cf"; sha256sum Dockerfile .dockerignore release.sh .github/workflows/publish.yml; } | sha256sum | cut -c1-12)
+    key=$({ printf '%s\n' "$builder" "$runtime" "$cf"; sha256sum Dockerfile .dockerignore LICENSE THIRD_PARTY.md collect-licenses.sh release.sh .github/workflows/publish.yml; } | sha256sum | cut -c1-12)
     previous=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')
     image="ghcr.io/${GITHUB_REPOSITORY,,}"
     local prefix="${caddy}-cf.${cf#v}-$key"

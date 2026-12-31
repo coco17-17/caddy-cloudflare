@@ -9,6 +9,9 @@ on:
       - Dockerfile
       - .dockerignore
       - release.sh
+      - collect-licenses.sh
+      - LICENSE
+      - THIRD_PARTY.md
       - .github/workflows/publish.yml
   workflow_dispatch:
 
