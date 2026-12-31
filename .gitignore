@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+cf_api_token.txt
+secrets/
+Caddyfile
+data/
+config/
+*.pem
+*.key
+*.crt
+.DS_Store
